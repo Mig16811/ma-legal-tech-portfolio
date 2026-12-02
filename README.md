@@ -1,79 +1,37 @@
-Portfolio: Legal Tech & AI Compliance Architect
-Welcome to my professional portfolio. I am a Senior Jurist and Legal Tech Architect specializing in European Union digital regulations (AI Act, GDPR, DSA, DMA, NIS2, DORA). Below is an architectural overview of my active projects, demonstrating how I bridge traditional legal advisory with practical software engineering to automate compliance and mitigate corporate risk.
+# Legal & HR AI Quality Assurance Portfolio — Miguel Aguiar
 
-🏛️ Project 1: MA Legal Tech Suite (EU Compliance RAG Platform)
-Live Concept: prova-legal.eu (Demonstration Environment)
-Executive Summary
-A comprehensive Retrieval-Augmented Generation (RAG) web application engineered from scratch to operationalize regulatory compliance. Designed for corporate and legal departments, this system transforms static EU legislation into an interactive, zero-data-leakage querying engine.
-System Architecture & Tech Stack
-•	Frontend & Core: Python, Streamlit (Hosted via Render).
-•	Data Ingestion: 6-tier YAML semantic index strictly grounded in official EU CELEX legal databases.
-•	AI Integration: Configured for local Large Language Models (LLMs) like Qwen 2.5 and Mistral Nemo via Model Context Protocol (MCP).
-•	Infrastructure: Docker, Cloudflare DNS, Local Navidrome server integration for private cloud synchronization via Syncthing.
+Multilingual (**PT-PT / EN / FR**) portfolio demonstrating practical capabilities in **LLM Evaluation (RLHF)**, **Regulatory Data Curation**, **Hallucination Detection**, **Structured Document Extraction**, and **Human-in-the-Loop AI QA**.
 
-### 🔍 Code Snapshot: Security & Access Governance
-Below is a brief snippet demonstrating the core B2B security logic from `app_hub.py`. In this public showcase, actual production keys and client tokens have been strictly redacted to ensure zero data leakage, demonstrating secure coding practices.
+> **Background:** Senior Lawyer (17+ years, Commercial & Corporate Law) | Former Legal & Political Adviser at the European Commission (Brussels) | HR & Legal Training Coordinator (12+ years) | Independent creator of [prova-legal.eu](https://prova-legal.eu/).
 
-```python
-import os
+---
 
-# =====================================================================
-# SYSTEM SECURITY & B2B LICENSE GOVERNANCE
-# =====================================================================
+## Featured Prototype: `prova-legal.eu` (MA Legal Tech Suite)
 
-# 1. Primary Master Key (Secured via Environment Variable)
-MASTER_KEY_1 = os.getenv("MASTER_KEY_PROVA_LEGAL", "DEFAULT_SECURE_FALLBACK")
+An independently designed and built multilingual (**PT / EN / FR**) Retrieval-Augmented Generation (RAG) prototype created to operationalize European Union digital regulations (**GDPR, EU AI Act, NIS2, DSA, DORA, Data Act**) into structured compliance workflows.
 
-# 2. Hardcoded Subsidiary Master Key (Anti-lockout failsafe)
-MASTER_KEY_2 = "[REDACTED_FAILSAFE_KEY_FOR_SECURITY]"
+### Technical & QA Highlights
+- **6-Layer Regulatory Corpus (CELEX + YAML):** Official EU texts curated in PT, EN, and FR with hierarchical weighting metadata (Primary Law, Secondary Legislation, CJEU Jurisprudence, International Agreements, Technical Standards, and Soft Law) in `TXT` + `YAML` format.
+- **RAG Stack & Local LLM Testing:** Built with Python, Streamlit, and ChromaDB (deployed on Render, Frankfurt), tested iteratively against local open-weight LLMs (**Mistral Nemo via LM Studio**).
+- **Hallucination Mitigation:** Configured with `temperature = 0.0`, forced legal citation prompts, and explicit refusal fallbacks when information is absent from the indexed corpus.
+- **Human-in-the-Loop Triage Modules:** Operational workflows for GDPR Art. 35 DPIA drafts, EU AI Act Annex III classification, NIS2/DORA incident triage, DSA moderation statements, and cross-border data transfer matrices.
 
-# 3. Client Access Tiers
-CHAVES_ACESSO = {
-    "[REDACTED_CLIENT_TOKEN_1]": "SUITE_1",
-    "[REDACTED_CLIENT_TOKEN_2]": "SUITE_2",
-}
+---
 
-def validar_licenca_api(chave):
-    """
-    Validates the provided license key against administrative and client tiers,
-    granting appropriate system access levels for compliance tool suites.
-    """
-    chave = chave.strip()
-    
-    # Administrative validation allowing access via primary OR subsidiary key
-    if chave == MASTER_KEY_1 or chave == MASTER_KEY_2:
-        return "MASTER", "✅ Administrative Access Granted."
-        
-    # Client tier validation
-    if chave in CHAVES_ACESSO:
-        nivel = CHAVES_ACESSO[chave]
-        return nivel, f"✅ License confirmed. {nivel} tier unlocked."
-        
-    return None, "❌ License Error: Invalid or unrecognized key."
+## Portfolio Microprojects (AI Evaluation & Data QA)
 
-```
+| # | Project | Focus Area | Languages | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **01** | [Legal & HR Q&A Evaluation Benchmark](./01-legal-hr-qa-benchmark) | RLHF Ground Truth & Hallucination Red Flags | PT-PT / EN | In Progress (Week 1) |
+| **02** | [Legal & HR LLM Evaluation Rubric](./02-legal-ai-evaluation-rubric) | Scoring Criteria, Factuality & V-C-E Justifications | EN / PT-PT | Planned (Week 2) |
+| **03** | [LLM Hallucination Audit (HR & Contracts)](./03-hr-hallucination-audit) | Comparative QA (Local Mistral vs. Commercial LLMs) | PT-PT / EN | Planned (Week 3) |
+| **04** | [RAG Case Study & Contract JSON Extraction](./04-prova-legal-case-study) | Structured Clause Extraction & Grounding QA | EN / PT-PT / FR | Planned (Week 4) |
 
-Business Value (Why it matters)
-•	Risk Mitigation: Ensures precise legal answers grounded only in official CELEX data, avoiding AI hallucinations.
-•	Data Privacy: By utilizing local LLM deployment and MCP, sensitive corporate prompts and data never leave the internal network, ensuring absolute GDPR and NDA compliance.
-•	Operational Efficiency: Drastically reduces the time required for legal research, regulatory tracking, and impact analysis for frameworks like NIS2 and the AI Act.
+---
 
-⚙️ Project 2: Automated Legal Document Transformation Pipeline
-Executive Summary
-A custom Python automation architecture designed to optimize knowledge management and accelerate third-party due diligence and contract review processes.
-System Architecture & Tech Stack
-•	Core: Python, Document Parsing Libraries, VS Code.
-•	Workflow: Programmatically extracts content from disparate MS Word documents (.docx), generates contextual internal headings based on file metadata, and dynamically merges them into unified, AI-ready .txt outputs.
-Business Value
-•	Process Automation: Eliminates manual formatting overhead in legal departments.
-•	Due Diligence Acceleration: Prepares massive datasets (e.g., hundreds of vendor contracts) for rapid AI ingestion and compliance auditing, a critical asset for M&A or supply chain risk assessments.
+## Core Competencies for Remote AI Teams
+- **AI Evaluation & QA:** Side-by-Side (SxS) ranking, strict rubric adherence, factual/legal verification, concise written justifications.
+- **Data Curation & Structuring:** Regulatory taxonomies, YAML/JSON/CSV structuring, contract clause annotation, evaluation datasets.
+- **Languages:** Portuguese (Native — European), English (C1 — Full Professional), French (B2 — Professional Working).
 
-📱 Project 3: Legal Operations & Smart Workflows
-Executive Summary
-Implementation of no-code management systems and advanced interactive documentation to standardize corporate governance.
-Tech Stack
-•	AppSheet, Google Workspace APIs, Nitro PDF Pro.
-Business Value
-•	Cross-Departmental Synergy: Developed mobile applications linking Google Sheets and Drive to coordinate property and asset management.
-•	Contract Standardization: Engineered dynamic, pre-fillable interactive PDF forms with embedded logic, checkboxes, and digital signature workflows to reduce administrative friction in procurement and corporate HR.
-
+**Contact:** [LinkedIn](https://www.linkedin.com/in/miguel-aguiar-92606a8/) | `miguelaguiar@legal-engineer.eu` | Remote Asynchronous (EU Time Zone — WET/CET, 25h/week)
